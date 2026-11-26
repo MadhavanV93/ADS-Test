@@ -22,6 +22,7 @@
         <extensionElements>
             <ruleset xmlns="http://www.ibm.com/spec/ODM/dmn.xsd" conflictResolution="sequence">
                 <input bomType="java.lang.Long" collection="false" name="Achievement"/>
+                <input bomType="com.ibm.ads.samples.training.decision_tables.data.Customer" collection="false" name="Input 2"/>
                 <output bomType="java.lang.String" collection="false" name="Grade"/>
                 <rule defaultRule="false" href="node_1/Grade%20table.dmt" kind="DecisionTable" name="Grade table"/>
             </ruleset>
@@ -29,6 +30,30 @@
         <variable id="node_1_ii" name="Grade" typeRef="java.lang.String"/>
         <informationRequirement>
             <requiredInput href="#node_0"/>
+        </informationRequirement>
+        <informationRequirement>
+            <requiredInput href="#node_2"/>
+        </informationRequirement>
+    </decision>
+    <inputData id="node_2" name="Input 2">
+        <extensionElements>
+            <initialization xmlns="http://www.ibm.com/spec/ODM/dmn.xsd">
+                <output bomType="com.ibm.ads.samples.training.decision_tables.data.Customer" collection="false" name="Input 2"/>
+            </initialization>
+        </extensionElements>
+        <variable id="node_2_ii" name="Input 2" typeRef="com.ibm.ads.samples.training.decision_tables.data.Customer"/>
+    </inputData>
+    <decision id="node_3" name="Decision 3">
+        <extensionElements>
+            <ruleset xmlns="http://www.ibm.com/spec/ODM/dmn.xsd" conflictResolution="sequence">
+                <input bomType="com.ibm.ads.samples.training.decision_tables.data.Customer" collection="false" name="Input 2"/>
+                <output bomType="com.ibm.ads.samples.training.decision_tables.data.Customer" collection="false" name="Decision 3"/>
+                <rule defaultRule="false" href="node_3/ABCD.dmt" kind="DecisionTable" name="ABCD"/>
+            </ruleset>
+        </extensionElements>
+        <variable id="node_3_ii" name="Decision 3" typeRef="com.ibm.ads.samples.training.decision_tables.data.Customer"/>
+        <informationRequirement>
+            <requiredInput href="#node_2"/>
         </informationRequirement>
     </decision>
 </definitions>
